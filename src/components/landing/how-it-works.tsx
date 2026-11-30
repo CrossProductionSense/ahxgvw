@@ -1,0 +1,50 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+import { Reveal } from './reveal';
+
+const STEPS = [
+  {
+    title: 'Connect Freighter',
+    body: 'One click, you sign every trade yourself. No Freighter? Sign in with email instead.',
+  },
+  {
+    title: 'Pick YES or NO',
+    body: 'Trade live, AMM-priced odds — buy in and watch the price move.',
+  },
+  {
+    title: 'Redeem your winnings',
+    body: 'Winning positions redeem 1:1 once the market settles. Open the position and click Redeem to collect.',
+  },
+];
+
+export function HowItWorks() {
+  return (
+    <section id="how-it-works" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+      <Reveal>
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How it works</h2>
+          <p className="mt-4 text-lg text-[var(--ink-soft)]">
+            From landing here to holding a position takes about thirty seconds.
+          </p>
+        </div>
+      </Reveal>
+
+      <ol className="mt-16 grid gap-10 sm:grid-cols-3 sm:gap-6">
+        {STEPS.map((step, i) => (
+          <li key={step.title} className="relative text-center sm:text-left">
+            <Reveal delayMs={i * 100}>
+              <span
+                aria-hidden
+                className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-full text-base font-bold text-white"
+                style={{ background: 'var(--brand-gradient)' }}
+              >
+                {i + 1}
+              </span>
+              <h3 className="text-lg font-semibold">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-[var(--ink-soft)]">{step.body}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
